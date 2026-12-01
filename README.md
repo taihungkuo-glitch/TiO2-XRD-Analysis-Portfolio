@@ -1,207 +1,143 @@
-# TiO₂ Thin-Film Structural and Electrical Analysis
+# TiO₂ XRD Analysis | Python Portfolio
 
-**Python | Scientific Data Analysis | Automation | Materials Characterisation**
+**Automated Peak Detection · Data Validation · Scientific Visualisation · Reproducible Analysis**
 
-## Overview
+A Python-based scientific data-analysis project demonstrating automated X-ray diffraction (XRD) processing and quality control using reproducible synthetic TiO₂ diffraction patterns.
 
-A Python-based scientific data-analysis project developed to automate the processing, validation and visualisation of structural and electrical measurements from transition-metal-doped titanium dioxide (TiO₂) thin films.
+The project was developed from my experience in materials chemistry research and demonstrates transferable skills in **Python programming, data processing, numerical analysis, automation and technical reporting**.
 
-The project builds on undergraduate research conducted at the University of Tokyo, investigating TiO₂ thin films for potential fuel-cell separator applications. It has since been extended into an independent Python data-analysis portfolio project.
+## Example Output
 
-The workflows demonstrate practical skills in **Python programming, data cleaning, quality assurance, statistical signal processing, scientific visualisation and process automation**.
+![Synthetic TiO2 XRD pattern with automatically detected peaks](demo/assets/synthetic_tio2_A_XRD.png)
 
-## Project Objectives
+*Example of a fully synthetic diffraction pattern processed using the automated peak-detection workflow. All plotted measurements are artificial.*
 
-- Automate X-ray diffraction (XRD) processing and candidate peak detection.
-- Validate experimental measurements and identify data-quality issues.
-- Compare electrical resistance across material compositions and preparation conditions.
-- Integrate structural, compositional and electrical measurements.
-- Generate reproducible figures, CSV summaries and analysis reports.
+## Key Features
 
-## Technical Stack
+- **Automated data processing:** Import and analyse multiple XRD `.xy` files.
+- **Data validation:** Check missing values, non-finite measurements and diffraction-angle ordering.
+- **Adaptive peak detection:** Estimate measurement noise and identify candidate peaks using SciPy.
+- **Scientific visualisation:** Generate logarithmic-intensity diffraction plots with automatically adjusted peak labels.
+- **Quality-control reporting:** Export detected peaks, processing statistics and file-level error information.
+- **Reproducibility:** Generate synthetic datasets and run an automated integration test.
+
+## Technologies
 
 | Technology | Application |
 |---|---|
-| Python | Scientific programming and workflow automation |
-| Pandas | Data cleaning, validation and integration |
-| NumPy | Numerical calculations and array processing |
+| Python | Analysis and workflow automation |
+| Pandas | Data processing and quality checks |
+| NumPy | Numerical calculations |
 | SciPy | Signal processing and peak detection |
-| Matplotlib | Scientific plotting and comparative visualisation |
-| adjustText | Automatic plot annotation positioning |
-| pytest | Automated workflow testing |
+| Matplotlib | Scientific plotting |
+| adjustText | Automated annotation placement |
+| pytest | Integration testing |
 
-## Analysis Workflows
+## Quick Start
 
-### 1. XRD Processing and Peak Detection
-
-The main XRD workflow processes `.xy` files containing diffraction-angle and intensity measurements.
-
-Key features include:
-
-- Validating numerical values and diffraction-angle ordering.
-- Estimating measurement noise using robust statistics.
-- Detecting candidate diffraction peaks using `scipy.signal.find_peaks`.
-- Recording peak positions, prominence and widths.
-- Generating annotated XRD figures.
-- Exporting peak tables and batch quality-control summaries.
-
-A separate individual-sample analysis workflow also supports preliminary screening against approximate anatase TiO₂ reference positions.
-
-**Scientific limitation:** Automated peak detection and reference-position matching do not independently confirm crystallographic phases.
-
-### 2. Electrical Resistance Analysis
-
-Python workflows organise and compare resistance measurements across dopants, concentrations and crystallinity categories.
-
-The analysis distinguishes measured resistance intervals from observations exceeding instrument limits, avoiding the assignment of misleading numerical values to above-range measurements.
-
-### 3. Hall-Effect and RBS Analysis
-
-Dedicated scripts analyse electrical and compositional characterisation data, including:
-
-- Nominal and measured dopant concentrations.
-- Electrical resistivity.
-- Carrier density and mobility.
-- Consistency between related physical quantities.
-
-### 4. Structural and Electrical Data Integration
-
-Pandas-based workflows combine measurements and sample metadata across characterisation methods.
-
-Validation includes sample matching, duplicate checks, missing values, exclusion criteria and measurement-status handling.
-
-The integrated workflow has been executed successfully on 14 research samples. The underlying measurements and output tables remain private.
-
-### 5. Comparative Visualisation
-
-Additional workflows generate comparisons of:
-
-- XRD patterns across different dopants.
-- Ta-doping and Mo-precursor concentration series.
-- Diffraction features within selected angular regions.
-- Resistance across sample compositions and crystallinity categories.
-
-These workflows require private experimental data and are not independently reproducible from the synthetic demonstration alone.
-
-## Reproducible Synthetic XRD Demonstration
-
-A synthetic dataset demonstrates the principal XRD-processing workflow without exposing restricted experimental measurements.
-
-The generator creates three artificial diffraction patterns containing Gaussian peaks, baseline intensity and reproducible random noise.
-
-### Installation
-
-From the project root:
+### 1. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### Generate synthetic data
+### 2. Generate synthetic datasets
 
 ```bash
 python demo/generate_synthetic_xrd.py
 ```
 
-### Run XRD analysis
+This creates three reproducible synthetic diffraction patterns with Gaussian peaks, baseline intensity and random noise.
+
+### 3. Run the analysis
 
 ```bash
 python analyse_xrd.py --input-dir demo/data --output-dir demo/results
 ```
 
-### Expected outputs
-
-The workflow generates:
-
-- Three individual XRD figures.
-- Three CSV tables containing detected candidate peaks.
-- One batch quality-control summary CSV.
-
-These outputs are written to `demo/results/`.
-
-All demonstration measurements are artificial and must not be interpreted as experimental findings.
-
-## Automated Testing
-
-An integration test checks whether the synthetic-data analysis workflow executes successfully and produces its expected output files.
-
-Run:
+### 4. Run the automated test
 
 ```bash
 python -m pytest tests/test_xrd_demo.py -v
 ```
 
-**Latest local verification:** One automated test passed. The individual experimental XRD-processing workflow also completed successfully on 17 private measurement files.
+The synthetic integration test has passed in local testing.
 
-These checks demonstrate workflow execution, not independent validation of every scientific interpretation or numerical result.
+## Generated Outputs
+
+The demonstration produces:
+
+| Output | Description |
+|---|---|
+| `demo/results/figures/` | Annotated XRD plots |
+| `demo/results/peaks/` | CSV files containing candidate peak positions and properties |
+| `demo/results/tables/XRD_data_quality_summary.csv` | Batch processing and quality-control summary |
+
+For the three supplied synthetic datasets, the workflow produces three diffraction figures, three peak tables and one quality summary.
+
+Generated results are excluded from Git tracking, apart from the example figure intentionally included in `demo/assets/`.
 
 ## Project Structure
 
 ```text
-tio2-thin-film-analysis/
+TiO2-XRD-Analysis-Portfolio/
 ├── analyse_xrd.py
-├── analyse_xrd_single.py
-├── analyse_Ta_resistance.py
-├── analyse_Mo_results.py
-├── analyse_hall_rbs.py
-├── integrate_tio2_results.py
-├── compare_Ta_doping.py
-├── compare_Mo_concentration.py
-├── compare_dopant_resistance.py
-├── compare_dopant_xrd.py
-├── compare_crystallinity_resistance.py
-├── compare_peaks.py
-├── offset_xrd.py
 ├── demo/
-│   ├── generate_synthetic_xrd.py
+│   ├── assets/
+│   │   └── synthetic_tio2_A_XRD.png
 │   ├── data/
 │   │   ├── synthetic_tio2_A.xy
 │   │   ├── synthetic_tio2_B.xy
 │   │   └── synthetic_tio2_C.xy
-│   └── results/                 # Generated, ignored
+│   └── generate_synthetic_xrd.py
 ├── tests/
 │   └── test_xrd_demo.py
-├── data/                        # Private research inputs
-├── results/                     # Private research outputs
-├── README.md
 ├── requirements.txt
+├── README.md
 └── .gitignore
 ```
 
-**Note:** This tree represents the local development workspace. Some research scripts and data directories are excluded from Git tracking. The tree does not imply that every file is available in a public release.
+## How the Analysis Works
 
-## Data Availability and Confidentiality
+### 1. Data Import and Validation
 
-The original project uses experimental measurements originating from university research.
+Read two-column diffraction files and verify numerical consistency and strictly increasing diffraction angles.
 
-Original measurement files, sample-level metadata, research figures and numerical results are excluded from the intended public release because publication permission has not been confirmed.
+### 2. Noise Estimation
 
-The existing research repository remains private. Any public portfolio release will use reviewed and authorised files with fresh Git history.
+Estimate the noise level from differences between adjacent intensity measurements using a median absolute deviation-based method.
 
-The synthetic demonstration is provided separately to illustrate the XRD workflow without relying on university measurements.
+### 3. Peak Detection
 
-## Limitations
+Use `scipy.signal.find_peaks` with a noise-dependent prominence threshold and minimum peak width to identify candidate peaks.
 
-- Original research analyses cannot be independently reproduced without authorised input data.
-- Small experimental datasets limit statistical inference.
-- Two-point resistance measurements may be affected by sample geometry and contact resistance.
-- Nominal and measured dopant concentrations may differ.
-- Automated peak detection does not independently identify crystallographic phases.
-- The robust noise estimator is approximate and may be affected by diffraction features.
-- Some measurements exceed instrument limits or have incomplete metadata.
-- The publicly reproducible demonstration currently covers the main XRD-processing workflow rather than the complete research pipeline.
+### 4. Scientific Visualisation
+
+Generate diffraction patterns over 10–80° (2θ), display positive intensities on a logarithmic scale and automatically annotate the most prominent peaks.
+
+### 5. Reporting and Quality Control
+
+Export detected-peak tables and batch quality-control summaries, including the number of measurements, estimated noise, detection thresholds, detected peaks and processing status.
+
+## Scientific Limitations
+
+- The supplied datasets are synthetic and are not experimental measurements.
+- Peak positions, heights and widths are illustrative and do not establish material properties.
+- Automated peak detection alone cannot identify or confirm crystallographic phases.
+- Noise estimation is approximate and may be influenced by diffraction features.
+- The synthetic demonstration does not independently validate the broader research findings.
+
+## Research Background and Data Availability
+
+The project was informed by undergraduate materials chemistry research involving transition-metal-doped TiO₂ thin films.
+
+Original university experimental measurements, sample metadata, figures and numerical results are not included in this repository.
+
+This portfolio demonstrates reproducible XRD processing using artificial data. The broader private research project also contains electrical resistance, Hall-effect, Rutherford backscattering spectrometry (RBS) and structural-comparison workflows.
 
 ## Future Improvements
 
-- Add unit tests for numerical calculations and data validation.
-- Document input schemas and measurement units.
-- Expand synthetic demonstrations to additional analytical workflows.
-- Improve configuration of sample selection and analysis thresholds.
-- Standardise structural classification terminology.
-- Expand automated diagnostics and scientific validation.
-
-## Project Context
-
-Developed from undergraduate materials chemistry research at the University of Tokyo and extended as an independent data-analysis project.
-
-The project demonstrates transferable skills in **scientific programming, automation, data-quality assurance, problem-solving, reproducibility and technical communication**.
+- Expand automated numerical and edge-case tests.
+- Introduce configurable peak-detection parameters.
+- Document additional input formats.
+- Extend synthetic demonstrations to related analytical workflows.
