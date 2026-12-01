@@ -18,13 +18,20 @@ default_input = project_folder / "data/processed"
 default_output = project_folder / "results"
 
 
+
 # STEP 2: Configure analysis settings
 x_min = 10
 x_max = 80
 
-noise_multiplier = 5
-minimum_width = 3
+# Require stronger peaks relative to estimated noise
+noise_multiplier = 8
+
+# Reject narrow fluctuations
+minimum_width = 5
+
+# Maximum number of peak labels displayed
 max_labels = 10
+
 
 
 # STEP 3: Define the XRD analysis function
