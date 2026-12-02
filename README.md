@@ -12,6 +12,50 @@ The project was developed from my experience in materials chemistry research and
 
 *Example of a fully synthetic diffraction pattern processed using the automated peak-detection workflow. All plotted measurements are artificial.*
 
+## Electrical Resistance Analysis
+
+This additional workflow demonstrates automated validation, analysis and visualisation of synthetic electrical resistance measurements for TiO₂ thin films.
+
+The demonstration includes six measured resistance intervals and two observations marked as exceeding the instrument's measurement range.
+
+### Example Output
+
+![Synthetic TiO2 resistance comparison](demo/assets/synthetic_resistance_comparison.png)
+
+*Comparison of eight entirely synthetic samples. Blue markers represent geometric midpoints of measured resistance intervals, with vertical lines showing the interval bounds. Red annotations identify above-range observations without assigning them numerical resistance values.*
+
+### Key Features
+
+- **Data validation:** Verify sample identifiers, measurement statuses and numerical intervals.
+- **Interval analysis:** Calculate geometric midpoints for measured resistance intervals.
+- **Missing and censored data handling:** Preserve above-range observations without inventing numerical values.
+- **Scientific visualisation:** Compare resistance across samples using logarithmic axes.
+- **Automated testing:** Validate sample counts, interval calculations, measurement statuses and generated outputs.
+
+### Run the Demonstration
+
+Generate the synthetic dataset:
+
+```bash
+python demo/generate_synthetic_resistance.py
+```
+
+Run the analysis:
+
+```bash
+python analyse_resistance_demo.py
+```
+
+Generated outputs are saved in `demo/results/resistance/`.
+
+### Run the Automated Test
+
+```bash
+python -m pytest tests/test_resistance_demo.py -v
+```
+
+All resistance measurements in this demonstration are artificial and do not represent experimental findings.
+
 ## Key Features
 
 - **Automated data processing:** Import and analyse multiple XRD `.xy` files.
@@ -80,21 +124,21 @@ Generated results are excluded from Git tracking, apart from the example figure 
 ## Project Structure
 
 ```text
-TiO2-XRD-Analysis-Portfolio/
-├── analyse_xrd.py
+├── analyse_resistance_demo.py
 ├── demo/
 │   ├── assets/
-│   │   └── synthetic_tio2_A_XRD.png
+│   │   ├── synthetic_tio2_A_XRD.png
+│   │   └── synthetic_resistance_comparison.png
 │   ├── data/
 │   │   ├── synthetic_tio2_A.xy
 │   │   ├── synthetic_tio2_B.xy
-│   │   └── synthetic_tio2_C.xy
-│   └── generate_synthetic_xrd.py
+│   │   ├── synthetic_tio2_C.xy
+│   │   └── synthetic_resistance.csv
+│   ├── generate_synthetic_xrd.py
+│   └── generate_synthetic_resistance.py
 ├── tests/
-│   └── test_xrd_demo.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+│   ├── test_xrd_demo.py
+│   └── test_resistance_demo.py
 ```
 
 ## How the Analysis Works

@@ -1,0 +1,9 @@
+sample_id,dopant,resistance_status,resistance_min_kohm,resistance_max_kohm
+SYN-001,Undoped,Measured,140.0,160.0
+SYN-002,Ta,Measured,25.0,30.0
+SYN-003,Ta,Measured,4.0,5.0
+SYN-004,Nb,Measured,7.0,9.0
+SYN-005,Mo,Measured,35.0,42.0
+SYN-006,Mo,Measured,3.0,4.0
+SYN-007,V,Above range,,
+SYN-008,W,Above range,,
