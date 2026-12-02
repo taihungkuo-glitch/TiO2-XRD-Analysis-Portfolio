@@ -18,6 +18,66 @@ This additional workflow demonstrates automated validation, analysis and visuali
 
 The demonstration includes six measured resistance intervals and two observations marked as exceeding the instrument's measurement range.
 
+## Integrated Materials Data Analysis
+
+This workflow demonstrates how to combine outputs from different scientific analyses using Pandas, while preserving data quality and handling incomplete records.
+
+It integrates synthetic XRD peak information with synthetic electrical resistance measurements through an explicitly defined sample-mapping table.
+
+All sample relationships are artificial and do not represent actual experimental measurements.
+
+### Key Features
+
+- **Data integration:** Combine resistance measurements and XRD peak features using Pandas joins.
+- **Sample matching:** Use an explicit mapping table rather than assuming datasets share sample identifiers.
+- **Data validation:** Check duplicate identifiers, missing mapping values and inconsistent records.
+- **Missing-data handling:** Preserve samples without XRD measurements instead of inventing values.
+- **Analytical reporting:** Generate a consolidated CSV containing electrical and structural features.
+- **Automated testing:** Verify sample counts, mapping accuracy, resistance statuses and missing values.
+
+### Run the Integration
+
+First, generate the synthetic inputs and analysis outputs:
+
+```bash
+python demo/generate_synthetic_xrd.py
+python demo/generate_synthetic_resistance.py
+python demo/generate_synthetic_mapping.py
+
+python analyse_xrd.py --input-dir demo/data --output-dir demo/results
+python analyse_resistance_demo.py
+```
+
+Then run the integration:
+
+```bash
+python integrate_synthetic_results.py
+```
+
+The resulting dataset is saved to:
+
+`demo/results/integrated/synthetic_integrated_results.csv`
+
+### Expected Results
+
+| Metric | Expected |
+|---|---:|
+| Total synthetic samples | 8 |
+| Samples with mapped XRD features | 3 |
+| Samples without XRD features | 5 |
+| Measured resistance samples | 6 |
+| Above-range resistance samples | 2 |
+
+Missing XRD information is retained as missing rather than replaced with fabricated values.
+
+### Automated Testing
+
+```bash
+python -m pytest tests/test_integration_demo.py -v
+```
+
+The test validates the artificial sample relationships, XRD feature availability, numerical resistance values and preservation of missing observations.
+
 ### Example Output
 
 ![Synthetic TiO2 resistance comparison](demo/assets/synthetic_resistance_comparison.png)
@@ -124,7 +184,10 @@ Generated results are excluded from Git tracking, apart from the example figure 
 ## Project Structure
 
 ```text
+├TiO2-XRD-Analysis-Portfolio/
+├── analyse_xrd.py
 ├── analyse_resistance_demo.py
+├── integrate_synthetic_results.py      
 ├── demo/
 │   ├── assets/
 │   │   ├── synthetic_tio2_A_XRD.png
@@ -133,12 +196,18 @@ Generated results are excluded from Git tracking, apart from the example figure 
 │   │   ├── synthetic_tio2_A.xy
 │   │   ├── synthetic_tio2_B.xy
 │   │   ├── synthetic_tio2_C.xy
-│   │   └── synthetic_resistance.csv
+│   │   ├── synthetic_resistance.csv
+│   │   └── synthetic_sample_mapping.csv  
 │   ├── generate_synthetic_xrd.py
-│   └── generate_synthetic_resistance.py
+│   ├── generate_synthetic_resistance.py
+│   └── generate_synthetic_mapping.py     
 ├── tests/
 │   ├── test_xrd_demo.py
-│   └── test_resistance_demo.py
+│   ├── test_resistance_demo.py
+│   └── test_integration_demo.py          
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
 ## How the Analysis Works
