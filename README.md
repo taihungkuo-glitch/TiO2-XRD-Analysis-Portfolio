@@ -26,6 +26,24 @@ It integrates synthetic XRD peak information with synthetic electrical resistanc
 
 All sample relationships are artificial and do not represent actual experimental measurements.
 
+### Integrated Data Quality Visualisation
+
+![Synthetic materials data availability](demo/assets/synthetic_data_availability.png)
+
+*Data-availability matrix for eight artificial TiO₂ samples. Green indicates available measurements, orange indicates resistance above the instrument's measurement range, and grey indicates unavailable XRD features.*
+
+The visualisation highlights differences between missing information and measurements that exceed instrument limits. Three synthetic samples have both resistance measurements and mapped XRD features, while five have no mapped XRD information.
+
+This enables assessment of data completeness before conducting further structural–electrical comparisons.
+
+Run the visualisation using:
+
+```bash
+python visualise_integrated_demo.py
+```
+
+The generated figure is saved to `demo/results/integrated/synthetic_data_availability.png`.
+
 ### Key Features
 
 - **Data integration:** Combine resistance measurements and XRD peak features using Pandas joins.
@@ -181,30 +199,33 @@ For the three supplied synthetic datasets, the workflow produces three diffracti
 
 Generated results are excluded from Git tracking, apart from the example figure intentionally included in `demo/assets/`.
 
+
 ## Project Structure
 
 ```text
-├TiO2-XRD-Analysis-Portfolio/
+TiO2-XRD-Analysis-Portfolio/
 ├── analyse_xrd.py
 ├── analyse_resistance_demo.py
-├── integrate_synthetic_results.py      
+├── integrate_synthetic_results.py
+├── visualise_integrated_demo.py
 ├── demo/
 │   ├── assets/
 │   │   ├── synthetic_tio2_A_XRD.png
-│   │   └── synthetic_resistance_comparison.png
+│   │   ├── synthetic_resistance_comparison.png
+│   │   └── synthetic_data_availability.png
 │   ├── data/
 │   │   ├── synthetic_tio2_A.xy
 │   │   ├── synthetic_tio2_B.xy
 │   │   ├── synthetic_tio2_C.xy
 │   │   ├── synthetic_resistance.csv
-│   │   └── synthetic_sample_mapping.csv  
+│   │   └── synthetic_sample_mapping.csv
 │   ├── generate_synthetic_xrd.py
 │   ├── generate_synthetic_resistance.py
-│   └── generate_synthetic_mapping.py     
+│   └── generate_synthetic_mapping.py
 ├── tests/
 │   ├── test_xrd_demo.py
 │   ├── test_resistance_demo.py
-│   └── test_integration_demo.py          
+│   └── test_integration_demo.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore

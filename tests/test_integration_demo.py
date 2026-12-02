@@ -58,6 +58,25 @@ def test_synthetic_data_integration(tmp_path):
 
     assert output_file.is_file()
 
+
+    # STEP 8: Generate the integrated data-availability figure
+    figure_output_dir = tmp_path / "figures"
+
+    run_script(
+        "visualise_integrated_demo.py",
+        "--input", output_file,
+        "--output-dir", figure_output_dir,
+    )
+
+    figure_path = (
+        figure_output_dir
+        / "synthetic_data_availability.png"
+    )
+
+    # Verify that the figure was generated
+    assert figure_path.is_file()
+    assert figure_path.stat().st_size > 0
+
     # STEP 4: Read and validate integrated results
     data = pd.read_csv(output_file)
 
