@@ -47,6 +47,20 @@ The automated validation uses one-to-one matching between expected and detected 
 
 **Important:** These results describe the supplied synthetic datasets only. They do not establish the algorithm's general accuracy on experimental XRD measurements.
 
+### Peak-Position Error Visualisation
+
+![Synthetic XRD peak-detection accuracy](demo/assets/synthetic_peak_accuracy.png)
+
+*Signed peak-position errors across three synthetic diffraction
+datasets. The horizontal reference line represents zero error,
+and dashed lines indicate the ±0.10° matching tolerance.*
+
+The visualisation compares detected peak positions with known
+artificial reference positions and reports precision, recall,
+mean absolute error and maximum absolute error.
+
+All results are based exclusively on synthetic data.
+
 ## 2. Electrical Resistance Analysis
 
 ### Overview
@@ -153,6 +167,16 @@ python demo/generate_synthetic_mapping.py
 python analyse_xrd.py --input-dir demo/data --output-dir demo/results
 ```
 
+### Generate the Peak-Detection Accuracy Visualisation
+
+After running the XRD analysis:
+
+```bash
+python visualise_peak_accuracy.py
+```
+
+The figure is saved to `demo/assets/synthetic_peak_accuracy.png`.
+
 ### Run Electrical Resistance Analysis
 
 ```bash
@@ -214,11 +238,13 @@ TiO2-XRD-Analysis-Portfolio/
 ├── analyse_resistance_demo.py
 ├── integrate_synthetic_results.py
 ├── visualise_integrated_demo.py
+├── visualise_peak_accuracy.py
 ├── demo/
 │   ├── assets/
 │   │   ├── synthetic_tio2_A_XRD.png
 │   │   ├── synthetic_resistance_comparison.png
-│   │   └── synthetic_data_availability.png
+│   │   ├── synthetic_data_availability.png
+│   │   └── synthetic_peak_accuracy.png
 │   ├── data/
 │   │   ├── synthetic_tio2_A.xy
 │   │   ├── synthetic_tio2_B.xy
