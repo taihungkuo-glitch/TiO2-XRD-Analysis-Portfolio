@@ -1,206 +1,212 @@
-# TiO₂ XRD Analysis | Python Portfolio
 
-**Automated Peak Detection · Data Validation · Scientific Visualisation · Reproducible Analysis**
+# TiO₂ Structural & Electrical Data Analysis | Python Portfolio
 
-A Python-based scientific data-analysis project demonstrating automated X-ray diffraction (XRD) processing and quality control using reproducible synthetic TiO₂ diffraction patterns.
+**XRD Peak Detection · Electrical Resistance · Data Integration · Automated Validation**
 
-The project was developed from my experience in materials chemistry research and demonstrates transferable skills in **Python programming, data processing, numerical analysis, automation and technical reporting**.
+A Python-based scientific data-analysis portfolio demonstrating automated X-ray diffraction (XRD) processing, electrical resistance analysis and integration of materials-characterisation datasets.
 
-## Example Output
+The project builds on my experience in materials chemistry research and demonstrates transferable skills in **Python programming, Pandas data processing, scientific computing, data validation, workflow automation and analytical reporting**.
 
-![Synthetic TiO2 XRD pattern with automatically detected peaks](demo/assets/synthetic_tio2_A_XRD.png)
+All datasets included in this repository are synthetic. No original university experimental measurements or research results are distributed.
 
-*Example of a fully synthetic diffraction pattern processed using the automated peak-detection workflow. All plotted measurements are artificial.*
+## 1. XRD Analysis and Peak Detection
 
-## Electrical Resistance Analysis
+### Overview
 
-This additional workflow demonstrates automated validation, analysis and visualisation of synthetic electrical resistance measurements for TiO₂ thin films.
+The XRD workflow processes diffraction patterns stored as `.xy` files, detects candidate peaks and generates annotated figures and quality-control reports.
 
-The demonstration includes six measured resistance intervals and two observations marked as exceeding the instrument's measurement range.
+Key capabilities:
 
-## Integrated Materials Data Analysis
-
-This workflow demonstrates how to combine outputs from different scientific analyses using Pandas, while preserving data quality and handling incomplete records.
-
-It integrates synthetic XRD peak information with synthetic electrical resistance measurements through an explicitly defined sample-mapping table.
-
-All sample relationships are artificial and do not represent actual experimental measurements.
-
-### Integrated Data Quality Visualisation
-
-![Synthetic materials data availability](demo/assets/synthetic_data_availability.png)
-
-*Data-availability matrix for eight artificial TiO₂ samples. Green indicates available measurements, orange indicates resistance above the instrument's measurement range, and grey indicates unavailable XRD features.*
-
-The visualisation highlights differences between missing information and measurements that exceed instrument limits. Three synthetic samples have both resistance measurements and mapped XRD features, while five have no mapped XRD information.
-
-This enables assessment of data completeness before conducting further structural–electrical comparisons.
-
-Run the visualisation using:
-
-```bash
-python visualise_integrated_demo.py
-```
-
-The generated figure is saved to `demo/results/integrated/synthetic_data_availability.png`.
-
-### Key Features
-
-- **Data integration:** Combine resistance measurements and XRD peak features using Pandas joins.
-- **Sample matching:** Use an explicit mapping table rather than assuming datasets share sample identifiers.
-- **Data validation:** Check duplicate identifiers, missing mapping values and inconsistent records.
-- **Missing-data handling:** Preserve samples without XRD measurements instead of inventing values.
-- **Analytical reporting:** Generate a consolidated CSV containing electrical and structural features.
-- **Automated testing:** Verify sample counts, mapping accuracy, resistance statuses and missing values.
-
-### Run the Integration
-
-First, generate the synthetic inputs and analysis outputs:
-
-```bash
-python demo/generate_synthetic_xrd.py
-python demo/generate_synthetic_resistance.py
-python demo/generate_synthetic_mapping.py
-
-python analyse_xrd.py --input-dir demo/data --output-dir demo/results
-python analyse_resistance_demo.py
-```
-
-Then run the integration:
-
-```bash
-python integrate_synthetic_results.py
-```
-
-The resulting dataset is saved to:
-
-`demo/results/integrated/synthetic_integrated_results.csv`
-
-### Expected Results
-
-| Metric | Expected |
-|---|---:|
-| Total synthetic samples | 8 |
-| Samples with mapped XRD features | 3 |
-| Samples without XRD features | 5 |
-| Measured resistance samples | 6 |
-| Above-range resistance samples | 2 |
-
-Missing XRD information is retained as missing rather than replaced with fabricated values.
-
-### Automated Testing
-
-```bash
-python -m pytest tests/test_integration_demo.py -v
-```
-
-The test validates the artificial sample relationships, XRD feature availability, numerical resistance values and preservation of missing observations.
+- **Data validation:** Check numerical measurements, missing values and increasing diffraction angles.
+- **Noise estimation:** Estimate noise using the median absolute deviation of adjacent intensity differences.
+- **Automated peak detection:** Identify candidate peaks using `scipy.signal.find_peaks`.
+- **Scientific visualisation:** Generate logarithmic-intensity plots with automatically positioned peak labels.
+- **Reporting:** Export candidate peak tables and batch quality-control summaries.
 
 ### Example Output
 
-![Synthetic TiO2 resistance comparison](demo/assets/synthetic_resistance_comparison.png)
+![Synthetic TiO2 XRD pattern](demo/assets/synthetic_tio2_A_XRD.png)
 
-*Comparison of eight entirely synthetic samples. Blue markers represent geometric midpoints of measured resistance intervals, with vertical lines showing the interval bounds. Red annotations identify above-range observations without assigning them numerical resistance values.*
+*Artificial TiO₂-like diffraction pattern showing automatically detected candidate peaks. No experimental measurements are included.*
 
-### Key Features
+### Quantitative Peak-Detection Validation
 
-- **Data validation:** Verify sample identifiers, measurement statuses and numerical intervals.
-- **Interval analysis:** Calculate geometric midpoints for measured resistance intervals.
-- **Missing and censored data handling:** Preserve above-range observations without inventing numerical values.
-- **Scientific visualisation:** Compare resistance across samples using logarithmic axes.
-- **Automated testing:** Validate sample counts, interval calculations, measurement statuses and generated outputs.
+The algorithm was evaluated against **15 known synthetic peak positions** across three artificial XRD datasets.
 
-### Run the Demonstration
+| Metric | Result |
+|---|---:|
+| Synthetic datasets | 3 |
+| Expected peaks | 15 |
+| Matched peaks | 15 |
+| Additional detected peaks | 0 |
+| Precision | 100% |
+| Recall | 100% |
+| Matching tolerance | ±0.10° |
 
-Generate the synthetic dataset:
+The automated validation uses one-to-one matching between expected and detected peak positions.
 
-```bash
-python demo/generate_synthetic_resistance.py
-```
+**Important:** These results describe the supplied synthetic datasets only. They do not establish the algorithm's general accuracy on experimental XRD measurements.
 
-Run the analysis:
+## 2. Electrical Resistance Analysis
 
-```bash
-python analyse_resistance_demo.py
-```
+### Overview
 
-Generated outputs are saved in `demo/results/resistance/`.
+This workflow validates and visualises electrical resistance measurements using an entirely synthetic dataset of eight TiO₂-like samples.
 
-### Run the Automated Test
+It demonstrates handling of numerical measurement intervals and observations that exceed instrument measurement limits.
 
-```bash
-python -m pytest tests/test_resistance_demo.py -v
-```
+Key capabilities:
 
-All resistance measurements in this demonstration are artificial and do not represent experimental findings.
+- **Measurement validation:** Check sample identifiers, statuses and interval boundaries.
+- **Interval calculations:** Calculate geometric midpoints for valid measured intervals.
+- **Above-range handling:** Preserve instrument-limit observations without assigning unsupported numerical values.
+- **Comparative visualisation:** Display resistance intervals on a logarithmic scale.
+- **Automated testing:** Check calculations, measurement statuses and expected outputs.
 
-## Key Features
+### Example Output
 
-- **Automated data processing:** Import and analyse multiple XRD `.xy` files.
-- **Data validation:** Check missing values, non-finite measurements and diffraction-angle ordering.
-- **Adaptive peak detection:** Estimate measurement noise and identify candidate peaks using SciPy.
-- **Scientific visualisation:** Generate logarithmic-intensity diffraction plots with automatically adjusted peak labels.
-- **Quality-control reporting:** Export detected peaks, processing statistics and file-level error information.
-- **Reproducibility:** Generate synthetic datasets and run an automated integration test.
+![Synthetic resistance comparison](demo/assets/synthetic_resistance_comparison.png)
 
-## Technologies
+*Comparison of eight artificial samples. Blue markers indicate geometric midpoints, vertical lines represent resistance intervals, and red annotations indicate above-range observations.*
+
+### Demonstration Results
+
+| Metric | Result |
+|---|---:|
+| Synthetic samples | 8 |
+| Measured resistance intervals | 6 |
+| Above-range observations | 2 |
+
+Above-range measurements are treated as measurement-status information, not as zero resistance or ordinary missing values.
+
+## 3. Integrated Materials Data Analysis
+
+### Overview
+
+This workflow combines synthetic XRD peak features and electrical resistance measurements using Pandas.
+
+Because the two demonstration datasets use different identifiers, an explicit artificial mapping table defines their relationships.
+
+Key capabilities:
+
+- **Data integration:** Merge multiple datasets using Pandas.
+- **Sample matching:** Validate explicit sample mappings and unique identifiers.
+- **Missing-data handling:** Preserve records without corresponding XRD information.
+- **Quality assurance:** Verify joined records, measurement statuses and feature availability.
+- **Analytical reporting:** Export a consolidated dataset for further analysis.
+
+### Example Output — Data Availability
+
+![Synthetic materials data availability](demo/assets/synthetic_data_availability.png)
+
+*Data-availability matrix for eight artificial samples. Green indicates available measurements or features; orange indicates resistance above the instrument range; grey indicates unavailable XRD information.*
+
+### Integration Results
+
+| Metric | Result |
+|---|---:|
+| Total synthetic samples | 8 |
+| Samples with mapped XRD features | 3 |
+| Samples without mapped XRD features | 5 |
+| Samples with measured resistance | 6 |
+| Samples with above-range resistance | 2 |
+
+All eight resistance records are retained after integration.
+
+Missing XRD features remain missing rather than being replaced with fabricated values.
+
+**Scientific consideration:** The sample relationships are artificial and do not represent observed relationships between material structure and electrical properties.
+
+## 4. Technologies
 
 | Technology | Application |
 |---|---|
-| Python | Analysis and workflow automation |
-| Pandas | Data processing and quality checks |
-| NumPy | Numerical calculations |
-| SciPy | Signal processing and peak detection |
-| Matplotlib | Scientific plotting |
-| adjustText | Automated annotation placement |
-| pytest | Integration testing |
+| Python | Scientific programming and workflow automation |
+| Pandas | Data cleaning, validation, joining and reporting |
+| NumPy | Numerical calculations and array processing |
+| SciPy | Signal processing and candidate peak detection |
+| Matplotlib | Scientific visualisation |
+| adjustText | Automatic peak-label positioning |
+| pytest | Automated workflow and numerical validation |
 
-## Quick Start
+## 5. Quick Start
 
-### 1. Install dependencies
+### Install Dependencies
+
+From the project root:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 2. Generate synthetic datasets
+### Generate Synthetic Data
 
 ```bash
 python demo/generate_synthetic_xrd.py
+python demo/generate_synthetic_resistance.py
+python demo/generate_synthetic_mapping.py
 ```
 
-This creates three reproducible synthetic diffraction patterns with Gaussian peaks, baseline intensity and random noise.
-
-### 3. Run the analysis
+### Run XRD Analysis
 
 ```bash
 python analyse_xrd.py --input-dir demo/data --output-dir demo/results
 ```
 
-### 4. Run the automated test
+### Run Electrical Resistance Analysis
 
 ```bash
-python -m pytest tests/test_xrd_demo.py -v
+python analyse_resistance_demo.py
 ```
 
-The synthetic integration test has passed in local testing.
+### Integrate the Datasets
 
-## Generated Outputs
+```bash
+python integrate_synthetic_results.py
+```
 
-The demonstration produces:
+### Generate the Data-Availability Visualisation
+
+```bash
+python visualise_integrated_demo.py
+```
+
+All generated outputs are saved under `demo/results/`, which is excluded from Git tracking.
+
+## 6. Automated Testing
+
+The repository includes four automated pytest tests covering the three analytical workflows.
+
+| Test | Purpose |
+|---|---|
+| `test_xrd_demo.py` | Verify XRD processing and generated outputs |
+| `test_xrd_peak_accuracy.py` | Validate synthetic peak matching, precision, recall and position tolerance |
+| `test_resistance_demo.py` | Validate resistance intervals, statuses and midpoint calculations |
+| `test_integration_demo.py` | Verify dataset joins, missing information and integrated visualisation |
+
+Run the complete suite:
+
+```bash
+python -m pytest tests/ -v
+```
+
+The tests use reproducible synthetic datasets and check the behaviour of the analytical workflows.
+
+They do not independently establish the scientific validity of results from experimental measurements.
+
+## 7. Generated Outputs
 
 | Output | Description |
 |---|---|
-| `demo/results/figures/` | Annotated XRD plots |
-| `demo/results/peaks/` | CSV files containing candidate peak positions and properties |
-| `demo/results/tables/XRD_data_quality_summary.csv` | Batch processing and quality-control summary |
+| `demo/results/figures/` | Annotated XRD figures |
+| `demo/results/peaks/` | Detected XRD peak tables |
+| `demo/results/tables/` | XRD quality-control summary |
+| `demo/results/resistance/` | Resistance summary and comparison figure |
+| `demo/results/integrated/` | Consolidated dataset and availability figure |
 
-For the three supplied synthetic datasets, the workflow produces three diffraction figures, three peak tables and one quality summary.
+Selected synthetic figures are retained in `demo/assets/` so they can be viewed directly on GitHub.
 
-Generated results are excluded from Git tracking, apart from the example figure intentionally included in `demo/assets/`.
-
-
-## Project Structure
+## 8. Project Structure
 
 ```text
 TiO2-XRD-Analysis-Portfolio/
@@ -224,6 +230,7 @@ TiO2-XRD-Analysis-Portfolio/
 │   └── generate_synthetic_mapping.py
 ├── tests/
 │   ├── test_xrd_demo.py
+│   ├── test_xrd_peak_accuracy.py
 │   ├── test_resistance_demo.py
 │   └── test_integration_demo.py
 ├── requirements.txt
@@ -231,47 +238,29 @@ TiO2-XRD-Analysis-Portfolio/
 └── .gitignore
 ```
 
-## How the Analysis Works
+## 9. Scientific Limitations
 
-### 1. Data Import and Validation
+- All included measurements and sample mappings are artificial.
+- The synthetic dataset is small and not intended for statistical inference about real materials.
+- Automated diffraction-peak detection does not independently confirm crystallographic phases.
+- Noise estimation is approximate and may be affected by diffraction features.
+- The resistance midpoints are descriptive values calculated from intervals, not independent experimental measurements.
+- Above-range resistance observations cannot be treated as exact numerical measurements.
+- Artificial XRD-to-resistance mappings do not demonstrate physical structure–property relationships.
 
-Read two-column diffraction files and verify numerical consistency and strictly increasing diffraction angles.
+## 10. Research Background and Data Availability
 
-### 2. Noise Estimation
+This portfolio was informed by undergraduate materials chemistry research involving transition-metal-doped TiO₂ thin films for potential fuel-cell separator applications.
 
-Estimate the noise level from differences between adjacent intensity measurements using a median absolute deviation-based method.
+The broader research experience included XRD analysis, electrical resistance measurements, Hall-effect characterisation and Rutherford backscattering spectrometry (RBS).
 
-### 3. Peak Detection
+The repository contains reproducible synthetic demonstrations of analytical methods, rather than the original university experimental dataset.
 
-Use `scipy.signal.find_peaks` with a noise-dependent prominence threshold and minimum peak width to identify candidate peaks.
+Original measurements, confidential sample metadata, unpublished experimental figures and research-specific numerical results are not distributed.
 
-### 4. Scientific Visualisation
+## 11. Future Improvements
 
-Generate diffraction patterns over 10–80° (2θ), display positive intensities on a logarithmic scale and automatically annotate the most prominent peaks.
-
-### 5. Reporting and Quality Control
-
-Export detected-peak tables and batch quality-control summaries, including the number of measurements, estimated noise, detection thresholds, detected peaks and processing status.
-
-## Scientific Limitations
-
-- The supplied datasets are synthetic and are not experimental measurements.
-- Peak positions, heights and widths are illustrative and do not establish material properties.
-- Automated peak detection alone cannot identify or confirm crystallographic phases.
-- Noise estimation is approximate and may be influenced by diffraction features.
-- The synthetic demonstration does not independently validate the broader research findings.
-
-## Research Background and Data Availability
-
-The project was informed by undergraduate materials chemistry research involving transition-metal-doped TiO₂ thin films.
-
-Original university experimental measurements, sample metadata, figures and numerical results are not included in this repository.
-
-This portfolio demonstrates reproducible XRD processing using artificial data. The broader private research project also contains electrical resistance, Hall-effect, Rutherford backscattering spectrometry (RBS) and structural-comparison workflows.
-
-## Future Improvements
-
-- Expand automated numerical and edge-case tests.
-- Introduce configurable peak-detection parameters.
-- Document additional input formats.
-- Extend synthetic demonstrations to related analytical workflows.
+- Expand numerical and edge-case tests.
+- Introduce more configurable peak-detection parameters.
+- Support additional scientific data formats.
+- Extend the synthetic examples to Hall-effect and compositional analysis.
